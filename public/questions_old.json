@@ -1,0 +1,392 @@
+{
+  "title": "Quiz PHP Révision Finale",
+  "questions": [
+    {
+      "id": 1,
+      "type": "qcm",
+      "question": "Quel symbole permet de déclarer une variable en PHP ?",
+      "choices": ["#", "$", "%", "&"],
+      "correctAnswer": 1,
+      "explanation": "Toutes les variables PHP commencent par le symbole $.",
+      "keyTakeaway": "En PHP, une variable commence toujours par $."
+    },
+    {
+      "id": 2,
+      "type": "true_false",
+      "question": "PHP est exécuté côté serveur.",
+      "choices": ["Vrai", "Faux"],
+      "correctAnswer": 0,
+      "explanation": "Le code PHP est exécuté sur le serveur avant d'être envoyé au navigateur.",
+      "keyTakeaway": "PHP est un langage backend."
+    },
+    {
+      "id": 3,
+      "type": "qcm",
+      "question": "Quelle balise démarre un script PHP ?",
+      "choices": ["<php>", "<?php", "<script>", "<?"],
+      "correctAnswer": 1,
+      "explanation": "La syntaxe correcte est <?php.",
+      "keyTakeaway": "Toujours utiliser <?php pour ouvrir un script PHP."
+    },
+    {
+      "id": 4,
+      "type": "code",
+      "question": "Que va afficher ce code ?",
+      "codeLanguage": "php",
+      "code": "<?php\n$age = 20;\necho $age;\n?>",
+      "choices": ["20", "$age", "Erreur", "Rien"],
+      "correctAnswer": 0,
+      "explanation": "echo affiche la valeur de la variable.",
+      "keyTakeaway": "echo permet d'afficher une valeur."
+    },
+    {
+      "id": 5,
+      "type": "qcm",
+      "question": "Quelle fonction permet d'afficher du texte en PHP ?",
+      "choices": ["print()", "echo", "show()", "write()"],
+      "correctAnswer": 1,
+      "explanation": "echo est l'instruction la plus utilisée pour afficher du texte.",
+      "keyTakeaway": "echo sert à afficher du contenu."
+    },
+    {
+      "id": 6,
+      "type": "true_false",
+      "question": "Les noms de variables PHP sont sensibles à la casse.",
+      "choices": ["Vrai", "Faux"],
+      "correctAnswer": 0,
+      "explanation": "$nom et $Nom sont deux variables différentes.",
+      "keyTakeaway": "PHP distingue majuscules et minuscules dans les variables."
+    },
+    {
+      "id": 7,
+      "type": "code",
+      "question": "Quel sera le résultat ?",
+      "codeLanguage": "php",
+      "code": "<?php\n$a = 5;\n$b = 2;\necho $a + $b;\n?>",
+      "choices": ["52", "7", "Erreur", "5+2"],
+      "correctAnswer": 1,
+      "explanation": "L'opérateur + additionne les deux nombres.",
+      "keyTakeaway": "Les opérateurs mathématiques fonctionnent comme en C."
+    },
+    {
+      "id": 8,
+      "type": "qcm",
+      "question": "Quel opérateur sert à concaténer du texte en PHP ?",
+      "choices": ["+", ".", "&", ","],
+      "correctAnswer": 1,
+      "explanation": "Le point . sert à concaténer des chaînes.",
+      "keyTakeaway": "Le . permet de coller du texte."
+    },
+    {
+      "id": 9,
+      "type": "code",
+      "question": "Que contient ce tableau ?",
+      "codeLanguage": "php",
+      "code": "<?php\n$notes = [10, 12, 15];\n?>",
+      "choices": [
+        "Un tableau associatif",
+        "Un tableau indexé",
+        "Une chaîne",
+        "Une fonction"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Les éléments sont stockés avec des index numériques.",
+      "keyTakeaway": "Un tableau indexé utilise des index numériques."
+    },
+    {
+      "id": 10,
+      "type": "qcm",
+      "question": "Quelle fonction retourne le nombre d'éléments d'un tableau ?",
+      "choices": ["size()", "length()", "count()", "total()"],
+      "correctAnswer": 2,
+      "explanation": "count() retourne le nombre d'éléments.",
+      "keyTakeaway": "count() permet de compter les éléments d'un tableau."
+    },
+    {
+      "id": 11,
+      "type": "code",
+      "question": "Que va afficher ce code ?",
+      "codeLanguage": "php",
+      "code": "<?php\n$user = [\"nom\" => \"Ali\"];\necho $user[\"nom\"];\n?>",
+      "choices": ["Ali", "nom", "Erreur", "Rien"],
+      "correctAnswer": 0,
+      "explanation": "On accède à la valeur via la clé nom.",
+      "keyTakeaway": "Les tableaux associatifs utilisent des clés."
+    },
+    {
+      "id": 12,
+      "type": "qcm",
+      "question": "Quelle boucle est adaptée pour parcourir un tableau ?",
+      "choices": ["if", "switch", "foreach", "echo"],
+      "correctAnswer": 2,
+      "explanation": "foreach est conçue pour parcourir les tableaux.",
+      "keyTakeaway": "foreach simplifie le parcours des tableaux."
+    },
+    {
+      "id": 13,
+      "type": "code",
+      "question": "Que retourne cette fonction ?",
+      "codeLanguage": "php",
+      "code": "<?php\nfunction carre($x){\n return $x * $x;\n}\n\necho carre(4);\n?>",
+      "choices": ["8", "16", "4", "Erreur"],
+      "correctAnswer": 1,
+      "explanation": "4 × 4 = 16.",
+      "keyTakeaway": "Une fonction peut retourner une valeur avec return."
+    },
+    {
+      "id": 14,
+      "type": "true_false",
+      "question": "Une fonction PHP peut retourner un tableau.",
+      "choices": ["Vrai", "Faux"],
+      "correctAnswer": 0,
+      "explanation": "Les fonctions PHP peuvent retourner différents types de données.",
+      "keyTakeaway": "Une fonction peut retourner un tableau."
+    },
+    {
+      "id": 15,
+      "type": "qcm",
+      "question": "Quelle variable contient les données envoyées par un formulaire POST ?",
+      "choices": ["$_GET", "$_POST", "$_FORM", "$_DATA"],
+      "correctAnswer": 1,
+      "explanation": "$_POST récupère les données envoyées en POST.",
+      "keyTakeaway": "$_POST contient les données du formulaire."
+    },
+    {
+      "id": 16,
+      "type": "true_false",
+      "question": "La méthode GET affiche les données dans l'URL.",
+      "choices": ["Vrai", "Faux"],
+      "correctAnswer": 0,
+      "explanation": "Les paramètres GET apparaissent dans l'adresse URL.",
+      "keyTakeaway": "GET affiche les paramètres dans l'URL."
+    },
+    {
+      "id": 17,
+      "type": "qcm",
+      "question": "Quelle fonction vérifie qu'une variable n'est pas vide ?",
+      "choices": ["isset()", "count()", "empty()", "check()"],
+      "correctAnswer": 2,
+      "explanation": "empty() vérifie si une valeur est vide.",
+      "keyTakeaway": "empty() sert à tester les champs vides."
+    },
+    {
+      "id": 18,
+      "type": "qcm",
+      "question": "Quelle fonction vérifie qu'une valeur est numérique ?",
+      "choices": ["is_numeric()", "is_int()", "check_number()", "intval()"],
+      "correctAnswer": 0,
+      "explanation": "is_numeric() vérifie si une valeur est numérique.",
+      "keyTakeaway": "is_numeric() permet de valider un nombre."
+    },
+    {
+      "id": 19,
+      "type": "code",
+      "question": "Pourquoi utilise-t-on htmlspecialchars() ?",
+      "codeLanguage": "php",
+      "code": "<?php\necho htmlspecialchars($nom);\n?>",
+      "choices": [
+        "Pour se connecter à MySQL",
+        "Pour protéger l'affichage HTML",
+        "Pour démarrer une session",
+        "Pour créer un cookie"
+      ],
+      "correctAnswer": 1,
+      "explanation": "htmlspecialchars protège contre l'injection HTML.",
+      "keyTakeaway": "Toujours sécuriser l'affichage utilisateur."
+    },
+    {
+      "id": 20,
+      "type": "true_false",
+      "question": "Un cookie est stocké dans le navigateur.",
+      "choices": ["Vrai", "Faux"],
+      "correctAnswer": 0,
+      "explanation": "Les cookies sont stockés côté client.",
+      "keyTakeaway": "Les cookies sont stockés dans le navigateur."
+    },
+    {
+      "id": 21,
+      "type": "qcm",
+      "question": "Quelle fonction démarre une session PHP ?",
+      "choices": [
+        "start_session()",
+        "session_start()",
+        "open_session()",
+        "begin_session()"
+      ],
+      "correctAnswer": 1,
+      "explanation": "session_start() initialise une session.",
+      "keyTakeaway": "session_start() doit être appelé avant le HTML."
+    },
+    {
+      "id": 22,
+      "type": "code",
+      "question": "Que fait ce code ?",
+      "codeLanguage": "php",
+      "code": "<?php\n$_SESSION['nom'] = 'Ali';\n?>",
+      "choices": [
+        "Supprime la session",
+        "Crée une variable de session",
+        "Crée un cookie",
+        "Ferme la session"
+      ],
+      "correctAnswer": 1,
+      "explanation": "La valeur est stockée dans la session.",
+      "keyTakeaway": "Les sessions stockent des données côté serveur."
+    },
+    {
+      "id": 23,
+      "type": "true_false",
+      "question": "setcookie() doit être appelé avant le HTML.",
+      "choices": ["Vrai", "Faux"],
+      "correctAnswer": 0,
+      "explanation": "Les headers HTTP doivent être envoyés avant le contenu HTML.",
+      "keyTakeaway": "Les cookies doivent être envoyés avant tout affichage."
+    },
+    {
+      "id": 24,
+      "type": "qcm",
+      "question": "Quel logiciel permet de gérer MySQL graphiquement avec WAMP ?",
+      "choices": ["VSCode", "phpMyAdmin", "Apache", "NodeJS"],
+      "correctAnswer": 1,
+      "explanation": "phpMyAdmin permet de gérer les bases MySQL.",
+      "keyTakeaway": "phpMyAdmin facilite la gestion des bases."
+    },
+    {
+      "id": 25,
+      "type": "qcm",
+      "question": "Que signifie AUTO_INCREMENT ?",
+      "choices": [
+        "La colonne augmente automatiquement",
+        "La colonne devient texte",
+        "La colonne est obligatoire",
+        "La colonne est supprimée"
+      ],
+      "correctAnswer": 0,
+      "explanation": "La valeur augmente automatiquement à chaque insertion.",
+      "keyTakeaway": "AUTO_INCREMENT génère des identifiants automatiquement."
+    },
+    {
+      "id": 26,
+      "type": "qcm",
+      "question": "Quel type SQL est adapté pour stocker un prénom ?",
+      "choices": ["INT", "VARCHAR(255)", "DATE", "FLOAT"],
+      "correctAnswer": 1,
+      "explanation": "VARCHAR est utilisé pour le texte.",
+      "keyTakeaway": "VARCHAR sert à stocker des chaînes."
+    },
+    {
+      "id": 27,
+      "type": "true_false",
+      "question": "Une clé primaire doit être unique.",
+      "choices": ["Vrai", "Faux"],
+      "correctAnswer": 0,
+      "explanation": "Une clé primaire identifie chaque ligne.",
+      "keyTakeaway": "La clé primaire ne doit jamais se répéter."
+    },
+    {
+      "id": 28,
+      "type": "code",
+      "question": "À quoi sert mysqli_connect() ?",
+      "codeLanguage": "php",
+      "code": "<?php\n$conn = mysqli_connect('localhost', 'root', '', 'ecole');\n?>",
+      "choices": [
+        "Créer une table",
+        "Afficher des données",
+        "Se connecter à MySQL",
+        "Fermer une session"
+      ],
+      "correctAnswer": 2,
+      "explanation": "mysqli_connect établit une connexion MySQL.",
+      "keyTakeaway": "Une connexion MySQL nécessite host, user, mot de passe et base."
+    },
+    {
+      "id": 29,
+      "type": "qcm",
+      "question": "Quelle valeur représente généralement le serveur MySQL local ?",
+      "choices": ["127.1", "server", "localhost", "mysqlhost"],
+      "correctAnswer": 2,
+      "explanation": "localhost représente la machine locale.",
+      "keyTakeaway": "En local, le host MySQL est souvent localhost."
+    },
+    {
+      "id": 30,
+      "type": "code",
+      "question": "Que fait mysqli_query() ?",
+      "codeLanguage": "php",
+      "code": "<?php\nmysqli_query($conn, $sql);\n?>",
+      "choices": [
+        "Ferme la base",
+        "Exécute une requête SQL",
+        "Crée une session",
+        "Affiche une table"
+      ],
+      "correctAnswer": 1,
+      "explanation": "mysqli_query envoie une requête SQL à MySQL.",
+      "keyTakeaway": "mysqli_query() exécute les requêtes SQL."
+    },
+    {
+      "id": 31,
+      "type": "code",
+      "question": "Que retourne mysqli_fetch_assoc() ?",
+      "codeLanguage": "php",
+      "code": "<?php\n$ligne = mysqli_fetch_assoc($resultat);\n?>",
+      "choices": [
+        "Un tableau associatif",
+        "Une chaîne",
+        "Un entier",
+        "Un formulaire"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Les colonnes deviennent des clés de tableau.",
+      "keyTakeaway": "mysqli_fetch_assoc() retourne une ligne sous forme de tableau associatif."
+    },
+    {
+      "id": 32,
+      "type": "qcm",
+      "question": "À quoi sert real_escape_string() ?",
+      "choices": [
+        "Ajouter du HTML",
+        "Protéger une requête SQL",
+        "Créer une base",
+        "Afficher du texte"
+      ],
+      "correctAnswer": 1,
+      "explanation": "La fonction protège les caractères spéciaux dans SQL.",
+      "keyTakeaway": "real_escape_string() aide à sécuriser les requêtes SQL."
+    },
+    {
+      "id": 33,
+      "type": "true_false",
+      "question": "md5() permet de chiffrer un mot de passe.",
+      "choices": ["Vrai", "Faux"],
+      "correctAnswer": 0,
+      "explanation": "md5 transforme une chaîne en hash.",
+      "keyTakeaway": "md5() produit un hash."
+    },
+    {
+      "id": 34,
+      "type": "code",
+      "question": "Que fait header() ?",
+      "codeLanguage": "php",
+      "code": "<?php\nheader('Location: accueil.php');\n?>",
+      "choices": [
+        "Supprime un cookie",
+        "Redirige vers une page",
+        "Crée une session",
+        "Ferme MySQL"
+      ],
+      "correctAnswer": 1,
+      "explanation": "header() peut envoyer une redirection HTTP.",
+      "keyTakeaway": "header() envoie des en-têtes HTTP."
+    },
+    {
+      "id": 35,
+      "type": "true_false",
+      "question": "header() doit être utilisé avant tout affichage HTML.",
+      "choices": ["Vrai", "Faux"],
+      "correctAnswer": 0,
+      "explanation": "Les headers HTTP doivent être envoyés avant le contenu.",
+      "keyTakeaway": "header() doit être appelé avant echo ou HTML."
+    }
+  ]
+}

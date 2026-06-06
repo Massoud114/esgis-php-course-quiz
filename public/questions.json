@@ -1,0 +1,524 @@
+{
+  "title": "Quiz PHP — Révision Finale",
+  "totalQuestions": 35,
+  "questions": [
+    {
+      "id": 1,
+      "type": "qcm",
+      "question": "Que se passe-t-il si on ouvre un fichier .php directement dans le navigateur (double-clic) au lieu de passer par localhost ?",
+      "choices": [
+        "Le code PHP s'exécute normalement",
+        "Le navigateur affiche le code source PHP brut",
+        "WampServer prend en charge le fichier automatiquement",
+        "Une erreur 404 s'affiche"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Sans passer par un serveur web, le navigateur ne sait pas interpréter les balises <?php ?> — il les affiche telles quelles ou les ignore.",
+      "keyTakeaway": "PHP est un langage côté serveur. On accède toujours aux fichiers PHP via http://localhost/..."
+    },
+    {
+      "id": 2,
+      "type": "qcm",
+      "question": "Quelle est la bonne extension pour un fichier PHP ?",
+      "choices": [
+        ".html",
+        ".php",
+        ".php3",
+        ".phx"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Le serveur Apache reconnaît l'extension .php pour confier le fichier au moteur PHP. Un fichier .html ne sera jamais interprété comme PHP.",
+      "keyTakeaway": "Tout fichier contenant du PHP doit avoir l'extension .php."
+    },
+    {
+      "id": 3,
+      "type": "true_false",
+      "question": "Le code PHP écrit dans un fichier .php est visible dans le code source de la page affichée par le navigateur.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctAnswer": 1,
+      "explanation": "PHP est exécuté sur le serveur. Le navigateur ne reçoit que le résultat HTML généré — jamais le code PHP lui-même.",
+      "keyTakeaway": "Contrairement au JavaScript, le code PHP ne quitte jamais le serveur. L'utilisateur ne peut pas le voir."
+    },
+    {
+      "id": 4,
+      "type": "qcm",
+      "question": "Quelle couleur doit afficher l'icône WampServer dans la barre des tâches pour que le serveur fonctionne correctement ?",
+      "choices": [
+        "Rouge",
+        "Orange",
+        "Verte",
+        "Bleue"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Rouge = un ou plusieurs services arrêtés. Orange = un service partiellement démarré. Verte = Apache et MySQL tournent correctement.",
+      "keyTakeaway": "Icône verte = tout fonctionne. Si elle est rouge ou orange, relancer les services depuis le menu WampServer."
+    },
+    {
+      "id": 5,
+      "type": "qcm",
+      "question": "Quelle instruction PHP inclut un fichier et arrête complètement le script si ce fichier est introuvable ?",
+      "choices": [
+        "include",
+        "include_once",
+        "require",
+        "import"
+      ],
+      "correctAnswer": 2,
+      "explanation": "include affiche un warning si le fichier est absent mais continue l'exécution. require génère une erreur fatale et stoppe tout.",
+      "keyTakeaway": "require = obligatoire (erreur fatale si absent). include = optionnel (warning seulement). Ajouter _once pour éviter les inclusions doubles."
+    },
+    {
+      "id": 6,
+      "type": "qcm",
+      "question": "Lequel de ces noms de variable est invalide en PHP ?",
+      "choices": [
+        "$ma_variable",
+        "$MaVariable",
+        "$2variable",
+        "$_variable"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Une variable PHP ne peut pas commencer par un chiffre. Elle commence toujours par $ suivi d'une lettre ou d'un underscore.",
+      "keyTakeaway": "Règle de nommage : $suivi_d_une_lettre_ou_underscore. PHP est sensible à la casse : $Nom et $nom sont deux variables différentes."
+    },
+    {
+      "id": 7,
+      "type": "qcm",
+      "question": "Quelle est la différence entre == et === en PHP ?",
+      "choices": [
+        "Il n'y a aucune différence",
+        "== compare les valeurs, === compare les valeurs ET les types",
+        "=== est plus rapide que ==",
+        "== compare les types, === compare les valeurs"
+      ],
+      "correctAnswer": 1,
+      "explanation": "\"5\" == 5 est vrai (conversion de type implicite). \"5\" === 5 est faux (types différents : string vs int).",
+      "keyTakeaway": "Toujours préférer === pour éviter les bugs silencieux, surtout lors de vérifications de mots de passe ou d'identifiants."
+    },
+    {
+      "id": 8,
+      "type": "code",
+      "question": "Qu'affiche ce code ?",
+      "codeLanguage": "php",
+      "code": "<?php\n$a = \"5\";\n$b = 3;\necho $a + $b;\n?>",
+      "choices": [
+        "53",
+        "8",
+        "Erreur de type",
+        "5 + 3"
+      ],
+      "correctAnswer": 1,
+      "explanation": "PHP effectue un cast implicite : la chaîne \"5\" est convertie en entier 5 avant l'addition. Pour concaténer, il faut utiliser le point : $a . $b donnerait \"53\".",
+      "keyTakeaway": "PHP convertit automatiquement les types selon le contexte (addition = numérique). Le point . est l'opérateur de concaténation, pas le +."
+    },
+    {
+      "id": 9,
+      "type": "qcm",
+      "question": "Comment concatène-t-on deux chaînes de caractères en PHP ?",
+      "choices": [
+        "$a + $b",
+        "$a & $b",
+        "$a . $b",
+        "$a , $b"
+      ],
+      "correctAnswer": 2,
+      "explanation": "L'opérateur de concaténation en PHP est le point (.). Le + effectue une addition numérique, pas une concaténation.",
+      "keyTakeaway": "Concaténation = point (.). Pour concaténer et assigner : $a .= \" suite\"."
+    },
+    {
+      "id": 10,
+      "type": "code",
+      "question": "Qu'affiche ce code ?",
+      "codeLanguage": "php",
+      "code": "<?php\n$prenom = \"Kofi\";\n$nom = \"Mensah\";\necho $prenom . \" \" . $nom;\n?>",
+      "choices": [
+        "KofiMensah",
+        "Kofi Mensah",
+        "$prenom $nom",
+        "Erreur"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Le point concatène les trois éléments : la valeur de $prenom, un espace \" \", et la valeur de $nom.",
+      "keyTakeaway": "On peut chaîner plusieurs concaténations avec le point. Ne pas oublier d'ajouter les espaces manuellement entre les mots."
+    },
+    {
+      "id": 11,
+      "type": "qcm",
+      "question": "Quel type PHP est utilisé pour stocker uniquement vrai ou faux ?",
+      "choices": [
+        "int",
+        "string",
+        "bool",
+        "bit"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Le type booléen (bool) ne peut prendre que deux valeurs : true ou false. PHP possède 8 types primitifs : int, float, string, bool, array, object, null, resource.",
+      "keyTakeaway": "var_dump($var) est la commande de débogage idéale : elle affiche le type ET la valeur d'une variable."
+    },
+    {
+      "id": 12,
+      "type": "code",
+      "question": "Qu'affiche ce code ?",
+      "codeLanguage": "php",
+      "code": "<?php\n$x = null;\nvar_dump($x);\n?>",
+      "choices": [
+        "NULL",
+        "bool(false)",
+        "string(0) \"\"",
+        "int(0)"
+      ],
+      "correctAnswer": 0,
+      "explanation": "var_dump affiche le type et la valeur. Une variable null affiche NULL. isset($x) retournerait false, et empty($x) retournerait true.",
+      "keyTakeaway": "null, 0, false et \"\" sont tous différents en PHP. Utiliser var_dump() pour voir exactement ce que contient une variable."
+    },
+    {
+      "id": 13,
+      "type": "qcm",
+      "question": "Quelle boucle est la plus adaptée pour parcourir un tableau en PHP ?",
+      "choices": [
+        "while",
+        "for",
+        "foreach",
+        "do...while"
+      ],
+      "correctAnswer": 2,
+      "explanation": "foreach ($tableau as $valeur) ou foreach ($tableau as $cle => $valeur) est la syntaxe idiomatique PHP. Elle fonctionne sur les tableaux indexés ET associatifs sans gérer d'index manuellement.",
+      "keyTakeaway": "foreach est la boucle de référence pour les tableaux en PHP. Forme courte : foreach ($tab as $v). Forme complète : foreach ($tab as $k => $v)."
+    },
+    {
+      "id": 14,
+      "type": "qcm",
+      "question": "Que retourne count([1, 2, 3, 4]) ?",
+      "choices": [
+        "3",
+        "4",
+        "true",
+        "false"
+      ],
+      "correctAnswer": 1,
+      "explanation": "count() retourne le nombre d'éléments d'un tableau. Les index commencent à 0, donc le dernier est à count($tab) - 1.",
+      "keyTakeaway": "count() = nombre d'éléments. Dernier index = count($tab) - 1. Utile pour les boucles for sur les tableaux."
+    },
+    {
+      "id": 15,
+      "type": "qcm",
+      "question": "Quelle est la portée d'une variable déclarée à l'intérieur d'une fonction PHP ?",
+      "choices": [
+        "Accessible partout dans le script",
+        "Accessible uniquement dans la fonction",
+        "Accessible dans tous les fichiers inclus",
+        "Accessible dans les fonctions appelées depuis cette fonction"
+      ],
+      "correctAnswer": 1,
+      "explanation": "En PHP, chaque fonction a son propre espace de noms. Une variable globale n'est pas automatiquement accessible dans une fonction. Il faut déclarer global $maVariable; pour y accéder.",
+      "keyTakeaway": "Variables locales = visibles uniquement dans leur fonction. Pour accéder à une variable globale depuis une fonction : utiliser le mot-clé global."
+    },
+    {
+      "id": 16,
+      "type": "qcm",
+      "question": "Comment déclare-t-on une valeur par défaut pour un paramètre de fonction en PHP ?",
+      "choices": [
+        "function hello($nom = \"Monde\") { }",
+        "function hello($nom := \"Monde\") { }",
+        "function hello($nom default \"Monde\") { }",
+        "function hello(default $nom = \"Monde\") { }"
+      ],
+      "correctAnswer": 0,
+      "explanation": "La syntaxe est $parametre = valeur_defaut directement dans la signature. Les paramètres avec valeur par défaut doivent toujours être placés APRÈS les paramètres obligatoires.",
+      "keyTakeaway": "Paramètres optionnels avec = dans la signature. Ordre obligatoire : paramètres requis d'abord, optionnels ensuite."
+    },
+    {
+      "id": 17,
+      "type": "qcm",
+      "question": "Quelle fonction PHP vérifie si une variable est vide (chaîne vide, 0, null, false, tableau vide…) ?",
+      "choices": [
+        "isnull($var)",
+        "empty($var)",
+        "isset($var)",
+        "is_empty($var)"
+      ],
+      "correctAnswer": 1,
+      "explanation": "empty() retourne true si la variable vaut \"\", 0, \"0\", null, false, [] ou n'est pas définie. isset() vérifie l'existence et la non-nullité. is_null() teste uniquement null.",
+      "keyTakeaway": "empty() = est-ce vide ? isset() = est-ce défini et non null ? Ce sont deux questions différentes. Bien choisir selon le contexte."
+    },
+    {
+      "id": 18,
+      "type": "true_false",
+      "question": "Une fonction PHP sans instruction return retourne automatiquement 0.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Une fonction sans return retourne null, pas 0. On peut vérifier avec var_dump(maFonction()).",
+      "keyTakeaway": "return termine la fonction et renvoie une valeur. Sans return, la fonction retourne null implicitement. On peut retourner plusieurs valeurs via un tableau."
+    },
+    {
+      "id": 19,
+      "type": "qcm",
+      "question": "Quelle superglobale PHP contient les données d'un formulaire HTML envoyé avec method=\"POST\" ?",
+      "choices": [
+        "$_GET",
+        "$_FORM",
+        "$_POST",
+        "$_REQUEST"
+      ],
+      "correctAnswer": 2,
+      "explanation": "$_GET contient les données passées dans l'URL. $_POST contient les données du corps de la requête (invisibles dans l'URL). $_REQUEST fusionne les deux mais est déconseillé.",
+      "keyTakeaway": "GET = données dans l'URL (visibles). POST = données dans le corps (invisible). Pour les données sensibles (mots de passe), toujours utiliser POST."
+    },
+    {
+      "id": 20,
+      "type": "qcm",
+      "question": "Pourquoi utilise-t-on htmlspecialchars() avant d'afficher une donnée saisie par l'utilisateur ?",
+      "choices": [
+        "Pour convertir les accents en caractères ASCII",
+        "Pour empêcher les attaques XSS (injection de code HTML/JavaScript malveillant)",
+        "Pour encoder la chaîne en base64",
+        "Pour supprimer les espaces en trop"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Sans protection, un utilisateur peut saisir <script>alert('Piraté')</script> et ce code s'exécuterait dans le navigateur de tous les visiteurs. htmlspecialchars() convertit < en &lt;, > en &gt;, rendant le code inoffensif.",
+      "keyTakeaway": "Règle d'or : toute donnée venant de l'utilisateur affichée en HTML doit passer par htmlspecialchars(). C'est la protection de base contre le XSS."
+    },
+    {
+      "id": 21,
+      "type": "qcm",
+      "question": "Que retourne password_hash(\"bonjour\") ?",
+      "choices": [
+        "bonjour",
+        "Un hash unique pour 'bonjour'",
+        "Une erreur de syntaxe",
+        "Le mot 'hash'"
+      ],
+      "correctAnswer": 1,
+      "explanation": "password_hash() est une fonction de hachage à sens unique : elle retourne toujours le même hash de 32 caractères pour la même entrée, mais on ne peut pas retrouver l'original depuis le hash.",
+      "keyTakeaway": "password_hash() = hachage à sens unique, utilisé pour stocker des mots de passe. En production, préférer password_hash() qui est plus sécurisé. Ne jamais stocker un mot de passe en clair."
+    },
+    {
+      "id": 22,
+      "type": "qcm",
+      "question": "Quelle fonction PHP permet de valider qu'une adresse email est correctement formatée ?",
+      "choices": [
+        "check_email($email)",
+        "filter_var($email, FILTER_VALIDATE_EMAIL)",
+        "validate_email($email)",
+        "preg_match_email($email)"
+      ],
+      "correctAnswer": 1,
+      "explanation": "filter_var() avec le filtre FILTER_VALIDATE_EMAIL retourne false si l'email est invalide, ou la valeur si elle est valide. C'est la méthode officielle PHP pour valider des données sans écrire de regex complexes.",
+      "keyTakeaway": "filter_var() est la façon propre de valider les entrées utilisateur en PHP : email, entier, URL, IP, etc. La validation ≠ protection XSS, les deux sont nécessaires."
+    },
+    {
+      "id": 23,
+      "type": "qcm",
+      "question": "Quelle fonction PHP permet de créer un cookie ?",
+      "choices": [
+        "set_cookie()",
+        "cookie()",
+        "setcookie()",
+        "create_cookie()"
+      ],
+      "correctAnswer": 2,
+      "explanation": "setcookie($name, $value, $expire) crée un cookie. Les cookies sont envoyés dans les en-têtes HTTP, donc setcookie() doit être appelé avant tout affichage.",
+      "keyTakeaway": "setcookie() = créer un cookie. Doit être appelé avant tout echo ou HTML. Pour supprimer un cookie : setcookie($name, '', time() - 3600);"
+    },
+    {
+      "id": 24,
+      "type": "true_false",
+      "question": "Les cookies créés avec setcookie() sont stockés côté serveur.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Les cookies sont stockés dans le navigateur de l'utilisateur. Le serveur envoie des instructions pour créer ou modifier les cookies, mais les données elles-mêmes résident côté client.",
+      "keyTakeaway": "Cookies = données côté client (stockées dans le navigateur). Sessions = données côté serveur (identifiées par un cookie). Ne jamais stocker d'informations sensibles dans les cookies."
+    },
+    {
+      "id": 25,
+      "type": "qcm",
+      "question": "Que fait header(\"Location: accueil.php\") en PHP ?",
+      "choices": [
+        "Affiche un lien vers accueil.php",
+        "Inclut le contenu de accueil.php dans la page",
+        "Redirige le navigateur vers accueil.php",
+        "Change le titre de la page"
+      ],
+      "correctAnswer": 2,
+      "explanation": "header() envoie un en-tête HTTP au navigateur. L'en-tête Location déclenche une redirection. Il doit être appelé AVANT tout affichage (avant echo, avant tout HTML).",
+      "keyTakeaway": "header(\"Location: page.php\") + exit; = redirection propre. Sans exit, le code continue de s'exécuter après la redirection. Sans être avant tout affichage : erreur 'headers already sent'."
+    },
+    {
+      "id": 26,
+      "type": "qcm",
+      "question": "Quelle est la différence entre un tableau indexé et un tableau associatif en PHP ?",
+      "choices": [
+        "Un tableau indexé est plus rapide",
+        "Un tableau indexé utilise des entiers comme clés, un associatif utilise des chaînes de caractères",
+        "PHP ne supporte que les tableaux indexés",
+        "Un tableau associatif ne peut contenir que des chaînes"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Tableau indexé : $tab[0], $tab[1]... Tableau associatif : $tab[\"nom\"], $tab[\"age\"]... Les deux peuvent se mélanger dans un même tableau PHP.",
+      "keyTakeaway": "Un tableau PHP est une map ordonnée clé-valeur. Beaucoup plus flexible qu'un tableau en C. foreach ($tab as $cle => $valeur) fonctionne sur les deux types."
+    },
+    {
+      "id": 27,
+      "type": "code",
+      "question": "Qu'affiche ce code ?",
+      "codeLanguage": "php",
+      "code": "<?php\n$tab = [\"a\", \"b\", \"c\", \"d\"];\nunset($tab[1]);\nprint_r($tab);\n?>",
+      "choices": [
+        "Array ( [0] => a [1] => c [2] => d )",
+        "Array ( [0] => a [2] => c [3] => d )",
+        "Array ( [0] => a [1] => b [2] => d )",
+        "Erreur"
+      ],
+      "correctAnswer": 1,
+      "explanation": "unset() supprime l'élément mais laisse un trou dans les index. L'index 1 disparaît, les index 0, 2, 3 restent tels quels.",
+      "keyTakeaway": "unset() = supprime mais laisse un trou dans les index. array_splice() = supprime ET réindexe proprement. Choisir selon si l'ordre des index compte ou non."
+    },
+    {
+      "id": 28,
+      "type": "qcm",
+      "question": "Quelle fonction PHP vérifie si une valeur existe dans un tableau ?",
+      "choices": [
+        "array_exists()",
+        "in_array()",
+        "array_contains()",
+        "isset()"
+      ],
+      "correctAnswer": 1,
+      "explanation": "in_array($valeur, $tableau) retourne true si la valeur est trouvée dans le tableau. array_search() fait de même mais retourne la clé de l'élément trouvé au lieu de true.",
+      "keyTakeaway": "in_array() = la valeur existe ? (retourne bool). array_search() = où est la valeur ? (retourne la clé ou false). isset($tab[$cle]) = la clé existe ?"
+    },
+    {
+      "id": 29,
+      "type": "qcm",
+      "question": "Quelle instruction doit obligatoirement figurer au début d'un script PHP pour utiliser les sessions ?",
+      "choices": [
+        "session_open()",
+        "session_start()",
+        "$_SESSION = []",
+        "use session"
+      ],
+      "correctAnswer": 1,
+      "explanation": "session_start() initialise ou reprend une session existante. Elle doit être appelée avant tout affichage et sur chaque page qui utilise $_SESSION.",
+      "keyTakeaway": "session_start() est obligatoire sur chaque page utilisant les sessions. PHP crée un cookie PHPSESSID pour identifier la session. Les données $_SESSION sont sur le serveur."
+    },
+    {
+      "id": 30,
+      "type": "true_false",
+      "question": "Les données stockées dans $_SESSION sont conservées dans le navigateur de l'utilisateur.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctAnswer": 1,
+      "explanation": "$_SESSION est stocké côté serveur. Seul l'identifiant de session (PHPSESSID) est conservé dans un cookie côté navigateur pour faire le lien.",
+      "keyTakeaway": "Sessions = données côté serveur (sécurisé). Cookies = données côté navigateur (visible et modifiable par l'utilisateur). Pour des données sensibles, toujours les sessions."
+    },
+    {
+      "id": 31,
+      "type": "qcm",
+      "question": "Que doit-on appeler après header(\"Location: page.php\") pour stopper proprement l'exécution du script ?",
+      "choices": [
+        "stop()",
+        "break()",
+        "end()",
+        "exit()"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Sans exit() ou die() après header(), le code continue de s'exécuter côté serveur même si le navigateur redirige. Cela peut causer des comportements inattendus ou des failles de sécurité.",
+      "keyTakeaway": "La bonne pratique : header(\"Location: page.php\"); exit; — exit() et die() sont équivalents. Toujours les mettre après une redirection."
+    },
+    {
+      "id": 32,
+      "type": "true_false",
+      "question": "On peut appeler header(\"Location: accueil.php\") après avoir utilisé echo dans le même script.",
+      "choices": [
+        "Vrai",
+        "Faux"
+      ],
+      "correctAnswer": 1,
+      "explanation": "header() doit être appelé avant tout affichage. Si echo ou du HTML a déjà été envoyé au navigateur, PHP génère l'erreur 'Cannot modify header information - headers already sent'.",
+      "keyTakeaway": "Règle : header() toujours en haut du script, avant tout echo, print ou affichage HTML. C'est l'une des erreurs les plus fréquentes chez les débutants."
+    },
+    {
+      "id": 33,
+      "type": "qcm",
+      "question": "Quelle fonction PHP/mysqli établit la connexion à la base de données ?",
+      "choices": [
+        "mysqli_open()",
+        "mysqli_connect()",
+        "mysql_connect()",
+        "db_connect()"
+      ],
+      "correctAnswer": 1,
+      "explanation": "mysqli_connect($host, $user, $password, $dbname) crée la connexion. L'extension mysql_ (sans le i) est supprimée depuis PHP 7 — ne jamais l'utiliser.",
+      "keyTakeaway": "Toujours vérifier la connexion : if (!$conn) { die(\"Erreur : \" . mysqli_connect_error()); }. Le i dans mysqli signifie 'improved' (amélioré)."
+    },
+    {
+      "id": 34,
+      "type": "code",
+      "question": "Que fait ce code ?",
+      "codeLanguage": "php",
+      "code": "<?php\n$result = mysqli_query($conn, \"SELECT * FROM etudiants\");\n$ligne = mysqli_fetch_assoc($result);\necho $ligne[\"nom\"];\n?>",
+      "choices": [
+        "Affiche tous les noms de la table",
+        "Affiche uniquement le nom du premier étudiant",
+        "Affiche le mot 'nom'",
+        "Erreur de syntaxe"
+      ],
+      "correctAnswer": 1,
+      "explanation": "mysqli_fetch_assoc() lit une seule ligne à la fois et avance le curseur. Sans boucle while, on ne lit que la première ligne du résultat.",
+      "keyTakeaway": "Pour lire toutes les lignes : while ($ligne = mysqli_fetch_assoc($result)) { ... }. Sans while, seule la première ligne est lue."
+    },
+    {
+      "id": 35,
+      "type": "qcm",
+      "question": "Pourquoi utilise-t-on mysqli_real_escape_string() avant d'insérer une donnée dans une requête SQL ?",
+      "choices": [
+        "Pour convertir les caractères accentués",
+        "Pour prévenir les injections SQL",
+        "Pour optimiser la vitesse de la requête",
+        "Pour formater les dates automatiquement"
+      ],
+      "correctAnswer": 1,
+      "explanation": "L'injection SQL permet à un utilisateur malveillant de modifier la requête SQL en saisissant des caractères spéciaux comme ' ou --. mysqli_real_escape_string() neutralise ces caractères.",
+      "keyTakeaway": "Injection SQL = faille #1 des applications web. Toute donnée utilisateur insérée dans une requête SQL doit être échappée. La solution moderne : les requêtes préparées (mysqli_prepare)."
+    },
+    {
+      "id": 36,
+      "type": "qcm",
+      "question": "Quel est l'ordre correct des opérations pour afficher les résultats d'un SELECT avec mysqli ?",
+      "choices": [
+        "Connexion → Fetch → Query → Close",
+        "Query → Connexion → Fetch → Close",
+        "Connexion → Query → Fetch → Close",
+        "Fetch → Connexion → Query → Close"
+      ],
+      "correctAnswer": 2,
+      "explanation": "On ne peut pas faire de requête sans connexion, ni lire des données sans avoir exécuté la requête. L'ordre logique est toujours : connecter, requêter, lire, fermer.",
+      "keyTakeaway": "Workflow mysqli : mysqli_connect() → mysqli_query() → mysqli_fetch_assoc() dans un while → mysqli_close(). Toujours fermer la connexion en fin de script."
+    },
+    {
+      "id": 37,
+      "type": "qcm",
+      "question": "Quelle requête SQL supprime toutes les lignes d'une table sans supprimer la table elle-même ?",
+      "choices": [
+        "DROP TABLE etudiants",
+        "DELETE TABLE etudiants",
+        "DELETE FROM etudiants",
+        "REMOVE FROM etudiants"
+      ],
+      "correctAnswer": 2,
+      "explanation": "DROP TABLE supprime la table entière (structure + données). DELETE FROM etudiants supprime toutes les lignes mais conserve la structure. TRUNCATE TABLE fait de même mais plus rapidement et remet l'auto-increment à 1.",
+      "keyTakeaway": "DROP = table disparaît. DELETE FROM sans WHERE = toutes les lignes supprimées (dangereux !). TRUNCATE = vidage rapide + reset auto-increment. Toujours ajouter WHERE dans un DELETE ciblé."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --code-font-size: 0.85rem;
+  --code-padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --code-font-size: 0.95rem;
+    --code-padding: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --code-font-size: 1.1rem;
+    --code-padding: 1.5rem;
+  }
+}
+
+body {
+  background-color: #f8fafc; /* gris très clair */
+  color: #1f2937; /* gris foncé */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+
